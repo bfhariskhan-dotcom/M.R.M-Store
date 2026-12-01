@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { ResilientImage } from '../components/ResilientImage';
+import { STORE_IMAGES } from '../data/demoData';
 
 export const AboutPage: React.FC = () => {
   const { content, settings } = useStore();
@@ -37,7 +38,7 @@ export const AboutPage: React.FC = () => {
 
         <div className="lg:col-span-6 rounded-xl overflow-hidden bg-[#F2EFE9] border border-[#E6E2DA] min-h-[320px]">
           <ResilientImage
-            src="/src/assets/images/hero_stationery_studio_1796108225377.jpg"
+            src={STORE_IMAGES.heroStationery}
             alt="M.R.M Store curated collection"
             className="w-full h-full object-cover"
           />

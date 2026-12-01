@@ -4,6 +4,7 @@ import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
+import { fetchCatalogProducts } from '../services/storeApi';
 
 export const ShopPage: React.FC = () => {
   const { slug: categorySlugParam } = useParams<{ slug?: string }>();
@@ -30,24 +31,28 @@ export const ShopPage: React.FC = () => {
 
   useEffect(() => {
     let active = true;
+    const controller = new AbortController();
     const fetchFiltered = async () => {
       setLoading(true);
       try {
-        const params = new URLSearchParams();
-        if (query.trim()) params.set('q', query.trim());
-        if (selectedCategory) params.set('category', selectedCategory);
-        if (minPrice) params.set('minPrice', minPrice);
-        if (maxPrice) params.set('maxPrice', maxPrice);
-        if (inStockOnly) params.set('inStock', 'true');
-        params.set('sort', sort);
-        params.set('limit', String(limit));
-
-        const res = await fetch(`/api/products?${params.toString()}`);
-        if (res.ok && active) {
-          const data = await res.json();
+        const data = await fetchCatalogProducts(
+          {
+            q: query.trim() || undefined,
+            category: selectedCategory || undefined,
+            minPrice: minPrice || undefined,
+            maxPrice: maxPrice || undefined,
+            inStock: inStockOnly,
+            sort,
+            limit,
+          },
+          controller.signal
+        );
+        if (active) {
           setProducts(data.products || []);
           setTotal(data.total || 0);
         }
+      } catch {
+        // Ignore aborted fetch
       } finally {
         if (active) setLoading(false);
       }
@@ -56,6 +61,7 @@ export const ShopPage: React.FC = () => {
     return () => {
       active = false;
       clearTimeout(timer);
+      controller.abort();
     };
   }, [query, selectedCategory, minPrice, maxPrice, inStockOnly, sort, limit]);
 

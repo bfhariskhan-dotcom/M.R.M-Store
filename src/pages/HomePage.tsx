@@ -22,12 +22,14 @@ import { useStore } from '../context/StoreContext';
 import { Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { ResilientImage } from '../components/ResilientImage';
+import { DEMO_PRODUCTS, STORE_IMAGES } from '../data/demoData';
+import { fetchCatalogProducts, submitContactInquiry, submitNewsletterEmail } from '../services/storeApi';
 
 export const HomePage: React.FC = () => {
   const { content, categories, settings, showToast } = useStore();
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<Product[]>(DEMO_PRODUCTS.slice(0, 8));
   const [activeTab, setActiveTab] = useState<string>('all');
-  const [loadingProducts, setLoadingProducts] = useState(true);
+  const [loadingProducts, setLoadingProducts] = useState(false);
   const [visibleCount, setVisibleCount] = useState(8);
 
   // Newsletter state
@@ -42,21 +44,20 @@ export const HomePage: React.FC = () => {
 
   useEffect(() => {
     let active = true;
-    const fetchProducts = async () => {
-      setLoadingProducts(true);
+    const loadProducts = async () => {
       try {
-        const params = new URLSearchParams({ limit: '24' });
-        if (activeTab !== 'all') params.set('category', activeTab);
-        const res = await fetch(`/api/products?${params.toString()}`);
-        if (res.ok && active) {
-          const data = await res.json();
+        const data = await fetchCatalogProducts({
+          category: activeTab !== 'all' ? activeTab : undefined,
+          limit: 24,
+        });
+        if (active) {
           setProducts(data.products || []);
         }
       } finally {
         if (active) setLoadingProducts(false);
       }
     };
-    fetchProducts();
+    loadProducts();
     return () => {
       active = false;
     };
@@ -67,17 +68,11 @@ export const HomePage: React.FC = () => {
     if (!newsletterEmail.trim()) return;
     setSubscribing(true);
     try {
-      const res = await fetch('/api/newsletter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: newsletterEmail.trim() }),
-      });
-      const data = await res.json();
-      if (!res.ok) showToast(data.error || 'Invalid email', 'error');
-      else {
-        setNewsletterEmail('');
-        showToast('Subscribed to store updates');
-      }
+      await submitNewsletterEmail(newsletterEmail.trim());
+      setNewsletterEmail('');
+      showToast('Subscribed to store updates');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Invalid email', 'error');
     } finally {
       setSubscribing(false);
     }
@@ -87,25 +82,19 @@ export const HomePage: React.FC = () => {
     e.preventDefault();
     setSendingMsg(true);
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: cName,
-          phone: cPhone,
-          email: '',
-          subject: 'Homepage Inquiry',
-          message: cMessage,
-        }),
+      await submitContactInquiry({
+        name: cName,
+        phone: cPhone,
+        email: '',
+        subject: 'Homepage Inquiry',
+        message: cMessage,
       });
-      const data = await res.json();
-      if (!res.ok) showToast(data.error || 'Could not send message', 'error');
-      else {
-        setCName('');
-        setCPhone('');
-        setCMessage('');
-        showToast('Inquiry received — we will contact you soon');
-      }
+      setCName('');
+      setCPhone('');
+      setCMessage('');
+      showToast('Inquiry received — we will contact you soon');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Could not send message', 'error');
     } finally {
       setSendingMsg(false);
     }
@@ -458,7 +447,7 @@ export const HomePage: React.FC = () => {
             className="lg:col-span-6 min-h-[240px] bg-[#F2EFE9]"
           >
             <ResilientImage
-              src="/src/assets/images/hero_stationery_studio_1796108225377.jpg"
+              src={STORE_IMAGES.heroStationery}
               alt="M.R.M Store shelves and supplies"
               className="w-full h-full object-cover"
             />

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { CheckCircle2, Printer, Truck } from 'lucide-react';
 import { Order } from '../types';
 import { useStore } from '../context/StoreContext';
+import { fetchOrderConfirmationByNumber } from '../services/storeApi';
 
 export const OrderConfirmationPage: React.FC = () => {
   const { orderNumber } = useParams<{ orderNumber: string }>();
@@ -11,10 +12,9 @@ export const OrderConfirmationPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`/api/orders/confirmation/${encodeURIComponent(orderNumber || '')}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data?.order) setOrder(data.order);
+    fetchOrderConfirmationByNumber(orderNumber || '')
+      .then((found) => {
+        if (found) setOrder(found);
       })
       .finally(() => setLoading(false));
   }, [orderNumber]);

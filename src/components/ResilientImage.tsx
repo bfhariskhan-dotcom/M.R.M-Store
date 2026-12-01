@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Package } from 'lucide-react';
+import { resolveStoreAssetUrl } from '../data/demoData';
 
 interface ResilientImageProps {
   src?: string;
@@ -16,9 +17,14 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   fallbackLabel,
   eager = false,
 }) => {
+  const resolvedSrc = resolveStoreAssetUrl(src);
   const [errored, setErrored] = useState(false);
 
-  if (!src || errored) {
+  useEffect(() => {
+    setErrored(false);
+  }, [resolvedSrc]);
+
+  if (!resolvedSrc || errored) {
     return (
       <div
         className={`flex flex-col items-center justify-center bg-[#F2EFE9] text-[#5A616A] p-4 text-center ${className}`}
@@ -35,7 +41,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       loading={eager ? 'eager' : 'lazy'}

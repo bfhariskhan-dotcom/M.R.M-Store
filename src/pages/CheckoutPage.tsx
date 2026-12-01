@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AlertCircle, Banknote, Lock } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { ResilientImage } from '../components/ResilientImage';
+import { placeStoreOrder } from '../services/storeApi';
 
 export const CheckoutPage: React.FC = () => {
   const { settings, cart, cartSubtotal, clearCart } = useStore();
@@ -42,38 +43,34 @@ export const CheckoutPage: React.FC = () => {
     setErrorMsg('');
     setSubmitting(true);
     try {
-      const res = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          customer_name: fullName,
-          customer_phone: phone,
-          customer_email: email,
-          address,
-          city,
-          state: province,
-          postal_code: postalCode,
-          country,
-          notes,
-          payment_method: 'cod',
-          items: cart.map((item) => ({
-            productId: item.productId,
-            quantity: item.quantity,
-            selectedSize: item.selectedSize,
-            selectedColor: item.selectedColor,
-          })),
-        }),
+      const order = await placeStoreOrder({
+        customer_name: fullName,
+        customer_phone: phone,
+        customer_email: email,
+        address,
+        city,
+        state: province,
+        postal_code: postalCode,
+        country,
+        notes,
+        cartItems: cart.map((item) => ({
+          productId: item.productId,
+          slug: item.slug,
+          name: item.name,
+          sku: item.sku,
+          image: item.image,
+          price: item.price,
+          quantity: item.quantity,
+          selectedSize: item.selectedSize,
+          selectedColor: item.selectedColor,
+        })),
+        shippingFee,
+        subtotal: cartSubtotal,
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setErrorMsg(data.error || 'Unable to place order. Please review your details.');
-        setSubmitting(false);
-        return;
-      }
       clearCart();
-      navigate(`/order-confirmation/${data.order.order_number}`);
-    } catch {
-      setErrorMsg('Network error placing order. Please try again.');
+      navigate(`/order-confirmation/${order.order_number}`);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Unable to place order. Please review your details.');
       setSubmitting(false);
     }
   };

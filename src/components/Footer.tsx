@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Lock, Mail, MapPin, Phone, Truck } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone, Truck } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { submitNewsletterEmail } from '../services/storeApi';
 
 export const Footer: React.FC = () => {
   const { settings, categories, showToast } = useStore();
@@ -14,18 +15,11 @@ export const Footer: React.FC = () => {
     if (!newsletterEmail.trim()) return;
     setSubscribing(true);
     try {
-      const res = await fetch('/api/newsletter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: newsletterEmail.trim() }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        showToast(data.error || 'Please enter a valid email', 'error');
-      } else {
-        setNewsletterEmail('');
-        showToast('Subscribed to M.R.M Store updates');
-      }
+      await submitNewsletterEmail(newsletterEmail.trim());
+      setNewsletterEmail('');
+      showToast('Subscribed to M.R.M Store updates');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Please enter a valid email', 'error');
     } finally {
       setSubscribing(false);
     }
@@ -244,16 +238,10 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Copyright & Well-Placed Admin Button */}
+        {/* Bottom Copyright */}
         <div className="mt-10 pt-5 border-t border-[#E6E2DA] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5A616A]">
           <p>© {year} M.R.M Store · Malir, Karachi. All rights reserved.</p>
-          <Link
-            to="/admin"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#E6E2DA] hover:border-[#141619] text-[#141619] text-xs font-semibold rounded-md transition-colors"
-          >
-            <Lock className="w-3.5 h-3.5 text-[#D94B2B]" />
-            <span>Admin Panel</span>
-          </Link>
+          <p>Cash on Delivery Nationwide · {settings.phone}</p>
         </div>
       </div>
     </footer>

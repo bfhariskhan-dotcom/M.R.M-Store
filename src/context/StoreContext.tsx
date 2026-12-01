@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { CartItem, Category, Product, SiteContent, StoreSettings } from '../types';
+import { DEMO_CATEGORIES, DEMO_CONTENT, DEMO_SETTINGS } from '../data/demoData';
+import { fetchBootstrapData } from '../services/storeApi';
 
 interface ToastState {
   id: number;
@@ -34,40 +36,13 @@ interface StoreContextValue {
   showToast: (message: string, type?: 'success' | 'error' | 'info') => void;
 }
 
-const defaultSettings: StoreSettings = {
-  storeName: 'M.R.M Store',
-  logoUrl: 'https://i.postimg.cc/L6DzqqzH/M-R-M-Store-Colorful-Shopping-Logo.png',
-  phone: '03073503198',
-  whatsappNumber: '923073503198',
-  email: 'raqim5566@gmail.com',
-  address: 'Shop #1 Salman teris near jamiya millya collage malir Karachi',
-  businessHours: 'Mon – Sat: 10:00 AM – 10:00 PM · Sun: 12:00 PM – 8:00 PM',
-  currency: 'PKR',
-  currencySymbol: 'Rs.',
-  shippingFee: 200,
-  freeShippingThreshold: 3000,
-  codEnabled: true,
-  maintenanceMode: false,
-  lowStockThreshold: 8,
-  socialLinks: { facebook: '', instagram: '', tiktok: '' },
-};
-
-const defaultContent: SiteContent = {
-  announcement: { enabled: false, text: '' },
-  heroSlides: [],
-  about: { heading: '', lead: '', story: '', highlights: [] },
-  testimonials: [],
-  faqs: [],
-  policies: { privacy: '', terms: '', shipping: '', returns: '' },
-};
-
 const StoreContext = createContext<StoreContextValue | null>(null);
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [settings, setSettings] = useState<StoreSettings>(defaultSettings);
-  const [content, setContent] = useState<SiteContent>(defaultContent);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [settings, setSettings] = useState<StoreSettings>(DEMO_SETTINGS);
+  const [content, setContent] = useState<SiteContent>(DEMO_CONTENT);
+  const [categories, setCategories] = useState<Category[]>(DEMO_CATEGORIES);
+  const [loading, setLoading] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [adminToken, setAdminToken] = useState<string | null>(null);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
@@ -110,15 +85,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const refreshBootstrap = useCallback(async () => {
     try {
-      const res = await fetch('/api/bootstrap');
-      if (res.ok) {
-        const data = await res.json();
-        if (data.settings) setSettings({ ...defaultSettings, ...data.settings });
-        if (data.content) setContent({ ...defaultContent, ...data.content });
-        if (Array.isArray(data.categories)) setCategories(data.categories);
-      }
-    } catch {
-      // Keep defaults on transient offline error
+      const data = await fetchBootstrapData();
+      setSettings(data.settings);
+      setContent(data.content);
+      setCategories(data.categories);
     } finally {
       setLoading(false);
     }

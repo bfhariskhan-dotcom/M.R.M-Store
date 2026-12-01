@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Check, Package, Search, XCircle } from 'lucide-react';
 import { Order, OrderStatus } from '../types';
 import { useStore } from '../context/StoreContext';
+import { trackStoreOrder } from '../services/storeApi';
 
 const TRACKING_STEPS: OrderStatus[] = [
   'Order Received',
@@ -28,20 +29,16 @@ export const TrackOrderPage: React.FC = () => {
     setError('');
     setLoading(true);
     try {
-      const res = await fetch('/api/orders/track', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ orderNumber: ordNo, verification: verif }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
+      const found = await trackStoreOrder(ordNo, verif);
+      if (!found) {
         setOrder(null);
-        setError(data.error || 'Unable to locate order.');
+        setError('Unable to locate order. Please verify your order number and phone/email.');
       } else {
-        setOrder(data.order);
+        setOrder(found);
       }
-    } catch {
-      setError('Connection error while checking order status.');
+    } catch (err) {
+      setOrder(null);
+      setError(err instanceof Error ? err.message : 'Unable to locate order.');
     } finally {
       setLoading(false);
     }

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
   BarChart3,
@@ -74,14 +75,24 @@ export const AdminPage: React.FC = () => {
   const [customers, setCustomers] = useState<CustomerSummary[]>([]);
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [subscribers, setSubscribers] = useState<NewsletterSubscriber[]>([]);
+  const [backendAvailable, setBackendAvailable] = useState<boolean | null>(null);
 
   useEffect(() => {
     fetch('/api/admin/status')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data) setIsDefaultPassword(Boolean(data.isDefaultPassword));
+      .then((r) => {
+        const ct = r.headers.get('content-type') || '';
+        if (!r.ok || !ct.includes('application/json')) return null;
+        return r.json();
       })
-      .catch(() => {});
+      .then((data) => {
+        if (data) {
+          setBackendAvailable(true);
+          setIsDefaultPassword(Boolean(data.isDefaultPassword));
+        } else {
+          setBackendAvailable(false);
+        }
+      })
+      .catch(() => setBackendAvailable(false));
   }, []);
 
   const loadAdminData = useCallback(async () => {
@@ -138,6 +149,29 @@ export const AdminPage: React.FC = () => {
       setLoggingIn(false);
     }
   };
+
+  if (backendAvailable === false) {
+    return (
+      <div className="max-w-lg mx-auto px-4 py-20 text-center">
+        <div className="bg-white border border-[#E6E2DA] rounded-xl p-8 space-y-4 shadow-sm">
+          <div className="w-12 h-12 rounded-lg bg-[#F2EFE9] text-[#D94B2B] flex items-center justify-center mx-auto">
+            <Lock className="w-5 h-5" />
+          </div>
+          <h1 className="text-xl font-bold text-[#141619]">Showcase Demo Mode</h1>
+          <p className="text-xs sm:text-sm text-[#5A616A] leading-relaxed">
+            This storefront is currently running in Showcase Demo mode. Product editing, deletion, duplication, and
+            authentication will be activated once Firebase is connected.
+          </p>
+          <Link
+            to="/"
+            className="inline-block px-5 py-2.5 bg-[#141619] hover:bg-[#D94B2B] text-white text-xs font-semibold rounded-md transition-colors"
+          >
+            Back to Storefront
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   if (!adminToken) {
     return (

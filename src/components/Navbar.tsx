@@ -4,6 +4,7 @@ import { Menu, Search, ShoppingBag, X, ChevronDown } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { Product } from '../types';
 import { ResilientImage } from './ResilientImage';
+import { fetchCatalogProducts } from '../services/storeApi';
 
 export const Navbar: React.FC = () => {
   const { settings, content, categories, cartCount, setIsCartOpen } = useStore();
@@ -39,13 +40,8 @@ export const Navbar: React.FC = () => {
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/products?q=${encodeURIComponent(trimmed)}&limit=5`, {
-          signal: controller.signal,
-        });
-        if (res.ok) {
-          const data = await res.json();
-          setSearchResults(data.products || []);
-        }
+        const data = await fetchCatalogProducts({ q: trimmed, limit: 5 }, controller.signal);
+        setSearchResults(data.products || []);
       } catch {
         // Ignore aborted fetch
       }

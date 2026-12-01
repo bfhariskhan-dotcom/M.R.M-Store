@@ -17,6 +17,7 @@ import { Product, ProductReview } from '../types';
 import { useStore } from '../context/StoreContext';
 import { ResilientImage } from '../components/ResilientImage';
 import { ProductCard } from '../components/ProductCard';
+import { fetchProductDetail, submitProductReview } from '../services/storeApi';
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -60,13 +61,12 @@ export const ProductDetailPage: React.FC = () => {
       setActiveImgIndex(0);
       setQty(1);
       try {
-        const res = await fetch(`/api/products/${encodeURIComponent(slug || '')}`);
-        if (!res.ok) {
+        const data = await fetchProductDetail(slug || '');
+        if (!data.product) {
           if (active) setNotFound(true);
           return;
         }
-        const data = await res.json();
-        if (active && data.product) {
+        if (active) {
           setProduct(data.product);
           setReviews(data.reviews || []);
           setRelated(data.related || []);
@@ -104,21 +104,18 @@ export const ProductDetailPage: React.FC = () => {
     if (!product) return;
     setSubmittingReview(true);
     try {
-      const res = await fetch(`/api/products/${encodeURIComponent(product.slug)}/reviews`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ reviewer_name: reviewerName, rating, comment }),
+      const review = await submitProductReview(product.slug, {
+        reviewer_name: reviewerName,
+        rating,
+        comment,
       });
-      const data = await res.json();
-      if (!res.ok) {
-        showToast(data.error || 'Could not submit review', 'error');
-      } else {
-        setReviews((prev) => [data.review, ...prev]);
-        setReviewerName('');
-        setComment('');
-        setRating(5);
-        showToast('Review added');
-      }
+      setReviews((prev) => [review, ...prev]);
+      setReviewerName('');
+      setComment('');
+      setRating(5);
+      showToast('Review added');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Could not submit review', 'error');
     } finally {
       setSubmittingReview(false);
     }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { submitContactInquiry } from '../services/storeApi';
 
 export const ContactPage: React.FC = () => {
   const { settings, showToast } = useStore();
@@ -16,23 +17,16 @@ export const ContactPage: React.FC = () => {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, email, subject, message }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        showToast(data.error || 'Could not send message', 'error');
-      } else {
-        setSent(true);
-        setName('');
-        setPhone('');
-        setEmail('');
-        setSubject('');
-        setMessage('');
-        showToast('Inquiry submitted successfully');
-      }
+      await submitContactInquiry({ name, phone, email, subject, message });
+      setSent(true);
+      setName('');
+      setPhone('');
+      setEmail('');
+      setSubject('');
+      setMessage('');
+      showToast('Inquiry submitted successfully');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Could not send message', 'error');
     } finally {
       setSubmitting(false);
     }
