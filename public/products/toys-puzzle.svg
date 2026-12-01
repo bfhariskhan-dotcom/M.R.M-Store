@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#F2EFE9"/>
+  <ellipse cx="400" cy="495" rx="185" ry="26" fill="#E3DDD2"/>
+  <g transform="translate(240 140)">
+    <rect x="30" y="30" width="85" height="85" rx="6" fill="#8C5A34"/>
+    <rect x="120" y="30" width="85" height="85" rx="6" fill="#D8B68A"/>
+    <rect x="210" y="30" width="85" height="85" rx="6" fill="#8C5A34"/>
+    <rect x="30" y="120" width="85" height="85" rx="6" fill="#D8B68A"/>
+    <rect x="120" y="120" width="85" height="85" rx="6" fill="#C99A6B"/>
+    <rect x="210" y="120" width="85" height="85" rx="6" fill="#D8B68A"/>
+    <rect x="30" y="210" width="85" height="85" rx="6" fill="#8C5A34"/>
+    <rect x="120" y="210" width="85" height="85" rx="6" fill="#D8B68A"/>
+    <rect x="210" y="210" width="85" height="85" rx="6" fill="#8C5A34"/>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "name": "M.R.M Store",
+  "description": "M.R.M Store — Stationery, Sports Gear, Toys & Cosmetics in Malir, Karachi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
