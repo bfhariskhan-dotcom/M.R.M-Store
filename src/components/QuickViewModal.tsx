@@ -138,7 +138,7 @@ export const QuickViewModal: React.FC = () => {
                   addToCart(quickViewProduct, qty, selectedSize, selectedColor, true);
                   setQuickViewProduct(null);
                 }}
-                className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 bg-[#D94B2B] text-white text-sm font-semibold rounded-md hover:bg-[#B83B1F] disabled:bg-[#E6E2DA] disabled:text-[#7B828A] transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 mrm-btn-colorful text-sm font-semibold rounded-lg disabled:bg-[#E6E2DA] disabled:text-[#7B828A] shadow-sm"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>{quickViewProduct.stock > 0 ? 'Add to Bag' : 'Out of Stock'}</span>
@@ -148,7 +148,7 @@ export const QuickViewModal: React.FC = () => {
             <Link
               to={`/product/${quickViewProduct.slug}`}
               onClick={() => setQuickViewProduct(null)}
-              className="block text-center text-xs font-semibold text-[#141619] hover:text-[#D94B2B] underline underline-offset-4"
+              className="block text-center text-xs font-bold mrm-gradient-text hover:opacity-80 underline underline-offset-4"
             >
               View Full Product Details
             </Link>

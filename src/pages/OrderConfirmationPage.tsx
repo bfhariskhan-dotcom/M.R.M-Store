@@ -36,7 +36,9 @@ export const OrderConfirmationPage: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-      <div className="bg-white border border-[#E6E2DA] rounded-xl p-6 sm:p-10 space-y-6">
+      <div className="bg-white border border-[#E6E2DA] rounded-2xl overflow-hidden shadow-sm">
+        <div className="h-1.5 mrm-rainbow-bar" />
+        <div className="p-6 sm:p-10 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E6E2DA] pb-6">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="w-8 h-8 text-emerald-600 shrink-0 mt-0.5" />
@@ -131,14 +133,15 @@ export const OrderConfirmationPage: React.FC = () => {
           <Link
             to="/track-order"
             state={{ orderNumber: order.order_number, verification: order.customer_phone }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#141619] text-white text-xs font-semibold rounded-md hover:bg-[#D94B2B] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 mrm-btn-colorful text-xs font-semibold rounded-xl"
           >
             <Truck className="w-4 h-4" />
             <span>Track This Order</span>
           </Link>
-          <Link to="/shop" className="text-sm font-semibold text-[#141619] hover:text-[#D94B2B]">
+          <Link to="/shop" className="text-sm font-semibold text-[#EC4899] hover:text-[#8B5CF6]">
             Continue Shopping
           </Link>
+        </div>
         </div>
       </div>
     </div>

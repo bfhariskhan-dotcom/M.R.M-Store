@@ -60,8 +60,8 @@ export const TrackOrderPage: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
       <div className="max-w-xl mb-8">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#D94B2B] mb-1.5">Live Order Lookup</p>
-        <h1 className="text-3xl font-bold text-[#141619]">Track Your Order</h1>
+        <p className="text-xs font-bold uppercase tracking-wider text-[#0EA5E9] mb-1.5">Live Order Lookup</p>
+        <h1 className="text-3xl font-bold mrm-gradient-text">Track Your Order</h1>
         <p className="text-sm text-[#5A616A] mt-1.5">
           Enter your M.R.M order number along with the phone number or email used at checkout.
         </p>
@@ -69,8 +69,10 @@ export const TrackOrderPage: React.FC = () => {
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white border border-[#E6E2DA] rounded-xl p-6 grid sm:grid-cols-12 gap-4 items-end mb-8"
+        className="bg-white border border-[#E6E2DA] rounded-2xl overflow-hidden shadow-sm mb-8"
       >
+        <div className="h-1.5 mrm-rainbow-bar" />
+        <div className="p-6 grid sm:grid-cols-12 gap-4 items-end">
         <div className="sm:col-span-5">
           <label className="block text-xs font-semibold text-[#3A4047] mb-1.5">Order Number *</label>
           <input
@@ -97,11 +99,12 @@ export const TrackOrderPage: React.FC = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 bg-[#141619] hover:bg-[#D94B2B] text-white text-sm font-semibold rounded-md transition-colors inline-flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 px-4 mrm-btn-colorful text-sm font-semibold rounded-xl inline-flex items-center justify-center gap-1.5"
           >
             <Search className="w-4 h-4" />
             <span>{loading ? '...' : 'Track'}</span>
           </button>
+        </div>
         </div>
       </form>
 
@@ -149,7 +152,7 @@ export const TrackOrderPage: React.FC = () => {
                     <div
                       className={`w-8 h-8 rounded-full flex items-center justify-center border text-xs font-bold ${
                         completed
-                          ? 'bg-[#141619] text-white border-[#141619]'
+                          ? 'bg-gradient-to-br from-[#FF512F] via-[#EC4899] to-[#8B5CF6] text-white border-transparent shadow-sm'
                           : 'bg-[#FAF9F7] text-[#7B828A] border-[#E6E2DA]'
                       }`}
                     >

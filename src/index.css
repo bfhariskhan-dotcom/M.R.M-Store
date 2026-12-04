@@ -14,12 +14,21 @@
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #EC4899 #FDF2F8;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #FAF9F7;
     color: #141619;
+    background-color: #FFFDFB;
+    background-image:
+      radial-gradient(at 8% 6%, rgba(255, 107, 107, 0.12) 0px, transparent 42%),
+      radial-gradient(at 92% 10%, rgba(56, 189, 248, 0.14) 0px, transparent 42%),
+      radial-gradient(at 85% 48%, rgba(168, 85, 247, 0.11) 0px, transparent 44%),
+      radial-gradient(at 12% 68%, rgba(16, 185, 129, 0.11) 0px, transparent 44%),
+      radial-gradient(at 55% 94%, rgba(245, 158, 11, 0.12) 0px, transparent 46%);
+    background-attachment: fixed;
   }
 
   h1, h2, h3, .font-display {
@@ -36,19 +45,61 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom Swiper overrides for refined storefront aesthetic */
+/* Colorful Animated Gradient Helpers */
+@keyframes mrm-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.mrm-rainbow-bar {
+  background: linear-gradient(90deg, #FF512F, #EC4899, #8B5CF6, #0EA5E9, #10B981, #F59E0B, #FF512F);
+  background-size: 200% 200%;
+  animation: mrm-gradient-shift 8s ease infinite;
+}
+
+.mrm-gradient-text {
+  background: linear-gradient(120deg, #E11D48 0%, #8B5CF6 38%, #0284C7 70%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mrm-btn-colorful {
+  background: linear-gradient(120deg, #FF512F 0%, #DD2476 55%, #8B5CF6 100%);
+  background-size: 160% 160%;
+  color: #FFFFFF;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background-position 0.35s ease;
+}
+
+.mrm-btn-colorful:hover {
+  background-position: 100% 50%;
+  box-shadow: 0 10px 24px -8px rgba(221, 36, 118, 0.45);
+}
+
+.mrm-btn-colorful:active {
+  transform: scale(0.97);
+}
+
+/* Custom Swiper overrides for vibrant storefront aesthetic */
 .mrm-hero-swiper .swiper-pagination-bullet {
   width: 24px;
-  height: 3px;
-  border-radius: 2px;
+  height: 4px;
+  border-radius: 999px;
   background: rgba(255, 255, 255, 0.45);
   opacity: 1;
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, background 0.25s ease;
 }
 
 .mrm-hero-swiper .swiper-pagination-bullet-active {
-  width: 40px;
-  background: #FFFFFF;
+  width: 44px;
+  background: linear-gradient(90deg, #FDE047, #FB7185, #38BDF8);
 }
 
 /* Smooth Top Marquee Bar */
@@ -64,37 +115,54 @@
 .mrm-marquee-track {
   display: flex;
   width: max-content;
-  animation: mrm-marquee 30s linear infinite;
+  animation: mrm-marquee 28s linear infinite;
 }
 
 .mrm-marquee-wrap:hover .mrm-marquee-track {
   animation-play-state: paused;
 }
 
-/* Refined Scrollbar Effects */
+/* Colorful Rainbow Scrollbar Effects */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 11px;
+  height: 11px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F2EFE9;
+  background: linear-gradient(180deg, #FFF1F2 0%, #F5F3FF 50%, #ECFDF5 100%);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #B9B2A6;
-  border-radius: 4px;
+  background: linear-gradient(180deg, #FF512F 0%, #EC4899 28%, #8B5CF6 55%, #0EA5E9 80%, #10B981 100%);
+  border-radius: 999px;
+  border: 2px solid #FFFDFB;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D94B2B;
+  background: linear-gradient(180deg, #F59E0B 0%, #EF4444 28%, #D946EF 58%, #3B82F6 82%, #059669 100%);
+}
+
+/* Subtle floating animation for decorative accents */
+@keyframes mrm-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.mrm-float-slow {
+  animation: mrm-float-slow 5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .mrm-marquee-track {
+  .mrm-marquee-track,
+  .mrm-rainbow-bar,
+  .mrm-float-slow {
     animation: none;
   }
   *, *::before, *::after {

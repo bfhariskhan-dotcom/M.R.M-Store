@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useStore } from '../context/StoreContext';
 import { Product } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { fetchCatalogProducts } from '../services/storeApi';
+import { getDepartmentPalette } from '../utils/departmentColors';
 
 export const ShopPage: React.FC = () => {
   const { slug: categorySlugParam } = useParams<{ slug?: string }>();
@@ -93,7 +95,7 @@ export const ShopPage: React.FC = () => {
               </>
             )}
           </nav>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141619]">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mrm-gradient-text">
             {activeCatObj ? activeCatObj.name : 'All Products'}
           </h1>
           <p className="text-sm text-[#5A616A] mt-1.5 max-w-2xl">
@@ -107,9 +109,9 @@ export const ShopPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setFiltersOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 border border-[#E6E2DA] bg-white rounded-md text-xs font-semibold text-[#141619]"
+            className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 border border-[#FBCFE8] bg-white rounded-lg text-xs font-semibold text-[#141619]"
           >
-            <SlidersHorizontal className="w-4 h-4" />
+            <SlidersHorizontal className="w-4 h-4 text-[#EC4899]" />
             <span>Filters</span>
           </button>
 
@@ -117,7 +119,7 @@ export const ShopPage: React.FC = () => {
             value={sort}
             onChange={(e) => setSort(e.target.value)}
             aria-label="Sort products"
-            className="px-3.5 py-2 bg-white border border-[#E6E2DA] rounded-md text-xs font-semibold text-[#141619] focus:outline-none focus:border-[#141619]"
+            className="px-3.5 py-2 bg-white border border-[#E6E2DA] rounded-lg text-xs font-semibold text-[#141619] focus:outline-none focus:border-[#8B5CF6]"
           >
             <option value="newest">Sort: Newest</option>
             <option value="popular">Sort: Popular</option>
@@ -130,7 +132,7 @@ export const ShopPage: React.FC = () => {
       <div className="grid lg:grid-cols-12 gap-8 items-start">
         {/* Sidebar Filters */}
         <aside
-          className={`lg:col-span-3 bg-white border border-[#E6E2DA] rounded-lg p-5 space-y-6 ${
+          className={`lg:col-span-3 bg-gradient-to-b from-white via-[#FFF9FC] to-[#F5F3FF] border border-[#E9D5FF] rounded-xl p-5 space-y-6 shadow-sm ${
             filtersOpen ? 'block' : 'hidden lg:block'
           }`}
         >
@@ -139,7 +141,7 @@ export const ShopPage: React.FC = () => {
             <button
               type="button"
               onClick={resetFilters}
-              className="text-xs font-medium text-[#D94B2B] hover:underline"
+              className="text-xs font-semibold text-[#EC4899] hover:underline"
             >
               Reset
             </button>
@@ -151,14 +153,14 @@ export const ShopPage: React.FC = () => {
               Keyword Search
             </label>
             <div className="relative">
-              <Search className="w-4 h-4 text-[#7B828A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#8B5CF6] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="shop-search"
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search items or SKU..."
-                className="w-full pl-9 pr-3 py-2 text-sm bg-[#FAF9F7] border border-[#E6E2DA] rounded-md focus:outline-none focus:border-[#141619]"
+                className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-[#E6E2DA] rounded-lg focus:outline-none focus:border-[#EC4899]"
               />
             </div>
           </div>
@@ -166,35 +168,38 @@ export const ShopPage: React.FC = () => {
           {/* Department */}
           <div>
             <p className="text-xs font-semibold text-[#3A4047] mb-2">Department</p>
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <Link
                 to="/shop"
                 onClick={() => setSelectedCategory('')}
-                className={`block px-3 py-2 rounded-md text-sm transition-colors ${
+                className={`block px-3 py-2 rounded-lg text-sm transition-all ${
                   selectedCategory === ''
-                    ? 'bg-[#141619] text-white font-semibold'
-                    : 'text-[#3A4047] hover:bg-[#FAF9F7]'
+                    ? 'mrm-btn-colorful font-semibold shadow-sm'
+                    : 'text-[#3A4047] hover:bg-white'
                 }`}
               >
                 All Departments
               </Link>
-              {categories.map((cat) => (
-                <Link
-                  key={cat.id}
-                  to={`/category/${cat.slug}`}
-                  onClick={() => setSelectedCategory(cat.slug)}
-                  className={`flex items-center justify-between px-3 py-2 rounded-md text-sm transition-colors ${
-                    selectedCategory === cat.slug
-                      ? 'bg-[#141619] text-white font-semibold'
-                      : 'text-[#3A4047] hover:bg-[#FAF9F7]'
-                  }`}
-                >
-                  <span>{cat.name}</span>
-                  {typeof cat.product_count === 'number' && (
-                    <span className="text-xs opacity-70 tabular-nums">{cat.product_count}</span>
-                  )}
-                </Link>
-              ))}
+              {categories.map((cat) => {
+                const pal = getDepartmentPalette(cat.slug);
+                return (
+                  <Link
+                    key={cat.id}
+                    to={`/category/${cat.slug}`}
+                    onClick={() => setSelectedCategory(cat.slug)}
+                    className={`flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-all ${
+                      selectedCategory === cat.slug
+                        ? `bg-gradient-to-r ${pal.gradient} text-white font-semibold shadow-sm`
+                        : 'text-[#3A4047] hover:bg-white'
+                    }`}
+                  >
+                    <span>{cat.name}</span>
+                    {typeof cat.product_count === 'number' && (
+                      <span className="text-xs opacity-80 tabular-nums">{cat.product_count}</span>
+                    )}
+                  </Link>
+                );
+              })}
             </div>
           </div>
 
@@ -278,8 +283,15 @@ export const ShopPage: React.FC = () => {
           ) : (
             <>
               <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5">
-                {products.map((prod) => (
-                  <ProductCard key={prod.id} product={prod} />
+                {products.map((prod, idx) => (
+                  <motion.div
+                    key={prod.id}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: (idx % 6) * 0.04 }}
+                  >
+                    <ProductCard product={prod} />
+                  </motion.div>
                 ))}
               </div>
 
@@ -288,7 +300,7 @@ export const ShopPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setLimit((prev) => prev + 12)}
-                    className="px-5 py-2 border border-[#141619] text-[#141619] text-xs font-semibold rounded-md hover:bg-[#141619] hover:text-white transition-colors"
+                    className="px-5 py-2.5 mrm-btn-colorful text-xs font-semibold rounded-lg shadow-sm"
                   >
                     Load More Products
                   </button>

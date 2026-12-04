@@ -30,16 +30,16 @@ export const CartDrawer: React.FC = () => {
         className="relative w-full max-w-md bg-white h-full shadow-2xl z-10 flex flex-col"
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-[#E6E2DA] flex items-center justify-between">
+        <div className="px-5 py-4 border-b border-[#FBCFE8] bg-gradient-to-r from-[#FFF1F2] via-[#F5F3FF] to-[#EFF6FF] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <ShoppingBag className="w-5 h-5 text-[#141619]" />
-            <h2 className="text-lg font-semibold text-[#141619]">Your Bag</h2>
+            <ShoppingBag className="w-5 h-5 text-[#EC4899]" />
+            <h2 className="text-lg font-bold mrm-gradient-text">Your Bag</h2>
           </div>
           <button
             type="button"
             onClick={() => setIsCartOpen(false)}
             aria-label="Close bag"
-            className="p-2 text-[#5A616A] hover:text-[#141619] hover:bg-[#FAF9F7] rounded-md"
+            className="p-2 text-[#5A616A] hover:text-[#141619] hover:bg-white rounded-md"
           >
             <X className="w-5 h-5" />
           </button>
@@ -47,15 +47,15 @@ export const CartDrawer: React.FC = () => {
 
         {/* Free Shipping Bar */}
         {cart.length > 0 && (
-          <div className="px-5 py-3 bg-[#FAF9F7] border-b border-[#E6E2DA]">
-            <p className="text-xs text-[#3A4047] mb-1.5">
+          <div className="px-5 py-3 bg-[#FFFDFB] border-b border-[#E6E2DA]">
+            <p className="text-xs text-[#3A4047] mb-1.5 font-medium">
               {remainingForFree === 0
                 ? 'Your order qualifies for complimentary shipping.'
                 : `Add ${settings.currencySymbol} ${remainingForFree.toLocaleString()} more for free shipping.`}
             </p>
-            <div className="h-1.5 w-full bg-[#E6E2DA] rounded-full overflow-hidden">
+            <div className="h-2 w-full bg-[#F2EFE9] rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#D94B2B] transition-all duration-300"
+                className="h-full mrm-rainbow-bar transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -66,8 +66,8 @@ export const CartDrawer: React.FC = () => {
         <div className="flex-1 overflow-y-auto px-5 py-4">
           {cart.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
-              <div className="w-14 h-14 rounded-full bg-[#F2EFE9] flex items-center justify-center mb-4">
-                <ShoppingBag className="w-6 h-6 text-[#5A616A]" />
+              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#FFF1F2] to-[#EEF2FF] flex items-center justify-center mb-4">
+                <ShoppingBag className="w-6 h-6 text-[#EC4899]" />
               </div>
               <p className="text-base font-semibold text-[#141619] mb-1">Your bag is empty</p>
               <p className="text-sm text-[#5A616A] max-w-xs mb-6">
@@ -76,7 +76,7 @@ export const CartDrawer: React.FC = () => {
               <Link
                 to="/shop"
                 onClick={() => setIsCartOpen(false)}
-                className="px-5 py-2.5 bg-[#141619] text-white text-sm font-semibold rounded-md hover:bg-[#D94B2B] transition-colors"
+                className="px-5 py-2.5 mrm-btn-colorful text-sm font-semibold rounded-lg shadow-sm"
               >
                 Continue Shopping
               </Link>
@@ -88,7 +88,7 @@ export const CartDrawer: React.FC = () => {
                   <Link
                     to={`/product/${item.slug}`}
                     onClick={() => setIsCartOpen(false)}
-                    className="w-20 h-16 rounded-md bg-[#F2EFE9] overflow-hidden shrink-0 border border-[#E6E2DA]"
+                    className="w-20 h-16 rounded-lg bg-[#F2EFE9] overflow-hidden shrink-0 border border-[#E6E2DA]"
                   >
                     <ResilientImage src={item.image} alt={item.name} className="w-full h-full object-cover" />
                   </Link>
@@ -97,7 +97,7 @@ export const CartDrawer: React.FC = () => {
                       <Link
                         to={`/product/${item.slug}`}
                         onClick={() => setIsCartOpen(false)}
-                        className="text-sm font-semibold text-[#141619] hover:text-[#D94B2B] line-clamp-2"
+                        className="text-sm font-semibold text-[#141619] hover:text-[#EC4899] line-clamp-2"
                       >
                         {item.name}
                       </Link>
@@ -135,7 +135,7 @@ export const CartDrawer: React.FC = () => {
                           <Plus className="w-3.5 h-3.5" />
                         </button>
                       </div>
-                      <span className="text-sm font-semibold tabular-nums text-[#141619]">
+                      <span className="text-sm font-bold tabular-nums text-[#141619]">
                         {settings.currencySymbol} {(item.price * item.quantity).toLocaleString()}
                       </span>
                     </div>
@@ -148,10 +148,10 @@ export const CartDrawer: React.FC = () => {
 
         {/* Footer */}
         {cart.length > 0 && (
-          <div className="p-5 border-t border-[#E6E2DA] bg-[#FAF9F7] space-y-3">
+          <div className="p-5 border-t border-[#E6E2DA] bg-gradient-to-br from-[#FFF5F7] via-white to-[#F0F9FF] space-y-3">
             <div className="flex items-center justify-between text-sm">
               <span className="text-[#5A616A]">Subtotal</span>
-              <span className="text-base font-bold tabular-nums text-[#141619]">
+              <span className="text-base font-bold tabular-nums mrm-gradient-text">
                 {settings.currencySymbol} {cartSubtotal.toLocaleString()}
               </span>
             </div>
@@ -160,14 +160,14 @@ export const CartDrawer: React.FC = () => {
               <Link
                 to="/cart"
                 onClick={() => setIsCartOpen(false)}
-                className="py-2 px-3 text-center text-xs font-semibold border border-[#141619] text-[#141619] rounded-md hover:bg-[#141619] hover:text-white transition-colors"
+                className="py-2 px-3 text-center text-xs font-semibold border border-[#8B5CF6]/40 text-[#4C1D95] bg-white rounded-lg hover:border-[#EC4899] transition-colors"
               >
                 View Bag
               </Link>
               <Link
                 to="/checkout"
                 onClick={() => setIsCartOpen(false)}
-                className="py-2 px-3 text-center text-xs font-semibold bg-[#D94B2B] text-white rounded-md hover:bg-[#B83B1F] transition-colors"
+                className="py-2 px-3 text-center text-xs font-semibold mrm-btn-colorful rounded-lg shadow-sm"
               >
                 Checkout
               </Link>

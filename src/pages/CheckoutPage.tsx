@@ -26,7 +26,7 @@ export const CheckoutPage: React.FC = () => {
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">
         <h1 className="text-xl font-bold text-[#141619] mb-2">Nothing to check out</h1>
         <p className="text-xs sm:text-sm text-[#5A616A] mb-5">Add items to your bag before checking out.</p>
-        <Link to="/shop" className="px-4 py-2 bg-[#141619] text-white text-xs font-semibold rounded-md">
+        <Link to="/shop" className="inline-block px-5 py-2.5 mrm-btn-colorful text-xs font-semibold rounded-xl">
           Shop Products
         </Link>
       </div>
@@ -78,7 +78,7 @@ export const CheckoutPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       <div className="border-b border-[#E6E2DA] pb-4 mb-6">
-        <h1 className="text-2xl font-bold text-[#141619]">Checkout</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold mrm-gradient-text">Checkout</h1>
         <p className="text-xs sm:text-sm text-[#5A616A] mt-1">
           Enter your delivery address. Payment is collected via Cash on Delivery.
         </p>
@@ -199,10 +199,12 @@ export const CheckoutPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-white border border-[#E6E2DA] rounded-lg p-5">
+          <div className="bg-white border border-[#E6E2DA] rounded-2xl p-5 shadow-sm">
             <h2 className="text-base font-bold text-[#141619] mb-3">Payment Method</h2>
-            <div className="flex items-start gap-3 p-4 rounded-lg border border-[#D94B2B] bg-[#D94B2B]/5">
-              <Banknote className="w-5 h-5 text-[#D94B2B] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3 p-4 rounded-xl border border-emerald-300 bg-gradient-to-r from-emerald-50 via-teal-50 to-sky-50">
+              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#10B981] to-[#0EA5E9] text-white flex items-center justify-center shrink-0">
+                <Banknote className="w-5 h-5" />
+              </div>
               <div>
                 <p className="text-sm font-bold text-[#141619]">Cash on Delivery (COD)</p>
                 <p className="text-xs text-[#5A616A] mt-0.5">
@@ -213,59 +215,62 @@ export const CheckoutPage: React.FC = () => {
           </div>
         </div>
 
-        <aside className="lg:col-span-5 bg-white border border-[#E6E2DA] rounded-lg p-5 space-y-4 lg:sticky lg:top-24">
-          <h2 className="text-base font-bold text-[#141619]">Order Summary</h2>
+        <aside className="lg:col-span-5 bg-white border border-[#E6E2DA] rounded-2xl overflow-hidden shadow-sm lg:sticky lg:top-24">
+          <div className="h-1.5 mrm-rainbow-bar" />
+          <div className="p-5 space-y-4">
+            <h2 className="text-base font-bold text-[#141619]">Order Summary</h2>
 
-          <ul className="divide-y divide-[#F0EDE6] max-h-64 overflow-y-auto pr-1">
-            {cart.map((item) => (
-              <li key={item.key} className="py-2.5 flex items-center gap-3">
-                <div className="w-12 h-10 rounded bg-[#F2EFE9] overflow-hidden shrink-0">
-                  <ResilientImage src={item.image} alt={item.name} className="w-full h-full object-cover" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs sm:text-sm font-semibold text-[#141619] truncate">{item.name}</p>
-                  <p className="text-[11px] text-[#5A616A]">
-                    Qty {item.quantity}
-                    {item.selectedSize ? ` · ${item.selectedSize}` : ''}
-                    {item.selectedColor ? ` · ${item.selectedColor}` : ''}
-                  </p>
-                </div>
-                <span className="text-xs sm:text-sm font-semibold tabular-nums text-[#141619]">
-                  {settings.currencySymbol} {(item.price * item.quantity).toLocaleString()}
+            <ul className="divide-y divide-[#F0EDE6] max-h-64 overflow-y-auto pr-1">
+              {cart.map((item) => (
+                <li key={item.key} className="py-2.5 flex items-center gap-3">
+                  <div className="w-12 h-10 rounded-lg bg-[#F2EFE9] overflow-hidden shrink-0">
+                    <ResilientImage src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs sm:text-sm font-semibold text-[#141619] truncate">{item.name}</p>
+                    <p className="text-[11px] text-[#5A616A]">
+                      Qty {item.quantity}
+                      {item.selectedSize ? ` · ${item.selectedSize}` : ''}
+                      {item.selectedColor ? ` · ${item.selectedColor}` : ''}
+                    </p>
+                  </div>
+                  <span className="text-xs sm:text-sm font-semibold tabular-nums text-[#141619]">
+                    {settings.currencySymbol} {(item.price * item.quantity).toLocaleString()}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="space-y-2 text-xs sm:text-sm border-t border-[#F0EDE6] pt-3">
+              <div className="flex justify-between text-[#3A4047]">
+                <span>Subtotal</span>
+                <span className="tabular-nums font-medium">
+                  {settings.currencySymbol} {cartSubtotal.toLocaleString()}
                 </span>
-              </li>
-            ))}
-          </ul>
+              </div>
+              <div className="flex justify-between text-[#3A4047]">
+                <span>Shipping</span>
+                <span className="tabular-nums font-medium text-[#10B981]">
+                  {shippingFee === 0 ? 'Free' : `${settings.currencySymbol} ${shippingFee.toLocaleString()}`}
+                </span>
+              </div>
+              <div className="flex justify-between text-base font-bold text-[#141619] pt-2.5 border-t border-[#E6E2DA]">
+                <span>Total Payable (COD)</span>
+                <span className="tabular-nums mrm-gradient-text">
+                  {settings.currencySymbol} {total.toLocaleString()}
+                </span>
+              </div>
+            </div>
 
-          <div className="space-y-2 text-xs sm:text-sm border-t border-[#F0EDE6] pt-3">
-            <div className="flex justify-between text-[#3A4047]">
-              <span>Subtotal</span>
-              <span className="tabular-nums font-medium">
-                {settings.currencySymbol} {cartSubtotal.toLocaleString()}
-              </span>
-            </div>
-            <div className="flex justify-between text-[#3A4047]">
-              <span>Shipping</span>
-              <span className="tabular-nums font-medium">
-                {shippingFee === 0 ? 'Free' : `${settings.currencySymbol} ${shippingFee.toLocaleString()}`}
-              </span>
-            </div>
-            <div className="flex justify-between text-base font-bold text-[#141619] pt-2.5 border-t border-[#E6E2DA]">
-              <span>Total Payable (COD)</span>
-              <span className="tabular-nums">
-                {settings.currencySymbol} {total.toLocaleString()}
-              </span>
-            </div>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full py-2.5 px-4 mrm-btn-colorful text-xs sm:text-sm font-semibold rounded-xl disabled:opacity-60 flex items-center justify-center gap-2"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              <span>{submitting ? 'Placing Order...' : 'Confirm Cash on Delivery Order'}</span>
+            </button>
           </div>
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full py-2.5 px-4 bg-[#D94B2B] text-white text-xs sm:text-sm font-semibold rounded-md hover:bg-[#B83B1F] disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
-          >
-            <Lock className="w-3.5 h-3.5" />
-            <span>{submitting ? 'Placing Order...' : 'Confirm Cash on Delivery Order'}</span>
-          </button>
         </aside>
       </form>
     </div>
